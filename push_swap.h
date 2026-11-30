@@ -3,10 +3,10 @@
 /*                                                        :::      ::::::::   */
 /*   push_swap.h                                        :+:      :+:    :+:   */
 /*                                                    +:+ +:+         +:+     */
-/*   By: fercarva <fercarva@student.42.fr>          +#+  +:+       +#+        */
+/*   By: jeanbarr <jeanbarr@student.42.fr>          +#+  +:+       +#+        */
 /*                                                +#+#+#+#+#+   +#+           */
 /*   Created: 2026/11/18 17:37:33 by fercarva          #+#    #+#             */
-/*   Updated: 2026/11/27 17:20:56 by fercarva         ###   ########.fr       */
+/*   Updated: 2026/11/30 10:37:54 by jeanbarr         ###   ########.fr       */
 /*                                                                            */
 /* ************************************************************************** */
 
@@ -78,13 +78,6 @@ typedef struct s_stack
 	t_moves	*moves;
 }	t_stack;
 
-/* ALTERADO: novas estruturas para o novo quicksort do complex.            */
-/* MOTIVO: o algoritmo antigo so sabia "grupo no topo de A" ou "grupo no   */
-/* topo de B" e tinha de rebobinar rotacoes. O novo guarda tambem grupos   */
-/* no fundo das pilhas, o que elimina esse rebobinar.                      */
-/* t_loc   = onde esta um grupo (topo/fundo de A, topo/fundo de B).        */
-/* t_part  = um grupo de numeros: posicao (loc) + quantidade (size).       */
-/* t_split = as 3 partes que saem de dividir um grupo: min, mid e max.     */
 typedef enum e_loc
 {
 	TOP_A,
@@ -250,11 +243,6 @@ void		push_chunks_to_b(t_stack *a, t_stack *b);//
 
 //                  #COMPLEX
 
-/* ALTERADO: removidos get_pivot, partition_a e partition_b.               */
-/* MOTIVO: faziam o quicksort de 2 metades, que gastava ~20% das ops a     */
-/* rebobinar com rra/rrb. Substituidos pelas funcoes abaixo (quicksort de  */
-/* 3 particoes): part_head, part_min, move_part e fix_part_loc ficam em    */
-/* sort_complex_move.c (ficheiro novo); split_part em sort_complex_utils.c.*/
 void		sort_complex(t_stack *a, t_stack *b);
 t_node		*part_head(t_stack *a, t_stack *b, t_loc loc);
 int			part_min(t_stack *a, t_stack *b, t_part *part);
