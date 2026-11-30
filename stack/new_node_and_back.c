@@ -25,23 +25,3 @@ t_node	*new_node(int value)
 	node->next = NULL;
 	return (node);
 }
-
-// NAO E USADA EM NENHUM CANTO
-void	add_node_back(t_stack *stack, t_node *new_node)
-{
-	if (stack->head == NULL)
-	{
-		stack->head = new_node;
-		stack->tail = new_node;
-		new_node->next = NULL;
-		new_node->prev = NULL;
-	}
-	else
-	{
-		stack->tail->next = new_node;
-		new_node->prev = stack->tail;
-		stack->tail = stack->tail->next;
-		new_node->next = NULL;
-	}
-	stack->size++;
-}

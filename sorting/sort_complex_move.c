@@ -3,28 +3,15 @@
 /*                                                        :::      ::::::::   */
 /*   sort_complex_move.c                                :+:      :+:    :+:   */
 /*                                                    +:+ +:+         +:+     */
-/*   By: fercarva <fercarva@student.42.fr>          +#+  +:+       +#+        */
+/*   By: jeanbarr <jeanbarr@student.42.fr>          +#+  +:+       +#+        */
 /*                                                +#+#+#+#+#+   +#+           */
 /*   Created: 2026/11/26 18:30:00 by fercarva          #+#    #+#             */
-/*   Updated: 2026/11/28 00:30:24 by fercarva         ###   ########.fr       */
+/*   Updated: 2026/11/30 13:58:23 by jeanbarr         ###   ########.fr       */
 /*                                                                            */
 /* ************************************************************************** */
 
-/* ========================================================================== */
-/* ALTERADO: ficheiro novo (adicionado tambem no Makefile).                   */
-/*                                                                            */
-/* MOTIVO: o novo quicksort do complex trabalha com grupos (t_part) que podem */
-/* estar em 4 posicoes: topo ou fundo de A e topo ou fundo de B. Estas        */
-/* funcoes sao o "motor" que le e move numeros de/para essas 4 posicoes.      */
-/* Ficaram num ficheiro separado por causa do limite de 5 funcoes por         */
-/* ficheiro da Norminette.                                                    */
-/* ========================================================================== */
-
 #include "../push_swap.h"
 
-/* ALTERADO (funcao nova): devolve o proximo numero a sair do grupo.       */
-/* O QUE FAZ: grupo no topo -> head da pilha; grupo no fundo -> tail.      */
-/* MOTIVO: o split precisa de ver o index do numero antes de o mover.      */
 t_node	*part_head(t_stack *a, t_stack *b, t_loc loc)
 {
 	if (loc == TOP_A)
@@ -36,12 +23,6 @@ t_node	*part_head(t_stack *a, t_stack *b, t_loc loc)
 	return (b->tail);
 }
 
-/* ALTERADO (funcao nova, substitui a parte do get_pivot que achava o     */
-/* minimo): devolve o menor index do grupo.                                */
-/* O QUE FAZ: percorre os "size" numeros do grupo (para baixo se esta no   */
-/* topo, para cima se esta no fundo).                                      */
-/* MOTIVO: os indexes de um grupo sao sempre seguidos (min .. min+size-1), */
-/* por isso min + percentagem do tamanho da os pivots sem ordenar nada.    */
 int	part_min(t_stack *a, t_stack *b, t_part *part)
 {
 	t_node	*node;
@@ -64,13 +45,6 @@ int	part_min(t_stack *a, t_stack *b, t_part *part)
 	return (min);
 }
 
-/* ALTERADO (funcao nova): move 1 numero da posicao "from" para "to".     */
-/* O QUE FAZ, por passos:                                                  */
-/*  1) se o numero esta no fundo, traz para o topo (rra ou rrb);           */
-/*  2) se o destino e a outra pilha, empurra (pa ou pb);                   */
-/*  3) se o destino e o fundo, roda (ra ou rb).                            */
-/* Ex.: BOTTOM_B -> BOTTOM_A = rrb, pa, ra.                                */
-/* MOTIVO: uma so funcao cobre as 12 combinacoes origem/destino.           */
 void	move_part(t_stack *a, t_stack *b, t_loc from, t_loc to)
 {
 	if (from == BOTTOM_A)
@@ -88,11 +62,6 @@ void	move_part(t_stack *a, t_stack *b, t_loc from, t_loc to)
 		rb(b);
 }
 
-/* ALTERADO (funcao nova): corrige a posicao do grupo.                    */
-/* O QUE FAZ: se o grupo esta no fundo mas ocupa a pilha inteira, entao    */
-/* o fundo e o topo sao o mesmo grupo -> passa a ser tratado como topo.    */
-/* MOTIVO: ler pelo topo nao custa nada; pelo fundo custava 1 rra/rrb      */
-/* extra por numero.                                                       */
 void	fix_part_loc(t_stack *a, t_stack *b, t_part *part)
 {
 	if (part->loc == BOTTOM_A && a->size == part->size)
